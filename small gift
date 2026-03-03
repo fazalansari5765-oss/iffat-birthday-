@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Royal Surprise for Iffat Appi 👑</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background: radial-gradient(circle at top, #ffccd5, #6a0572);
+  font-family: 'Segoe UI', sans-serif;
+  text-align:center;
+  color:white;
+}
+
+/* Intro */
+
+#intro{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:linear-gradient(135deg,#ffb6c1,#c77dff);
+  z-index:10;
+}
+
+#enterBtn{
+  padding:18px 45px;
+  font-size:22px;
+  border:none;
+  border-radius:40px;
+  background:gold;
+  color:#6a0572;
+  cursor:pointer;
+  box-shadow:0 0 25px gold;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* Moon */
+
+#moon{
+  position:absolute;
+  top:50px;
+  right:50px;
+  font-size:50px;
+  animation:floatMoon 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatMoon{
+  from{transform:translateY(0)}
+  to{transform:translateY(15px)}
+}
+
+/* Main */
+
+#main{
+  display:none;
+  padding-top:120px;
+}
+
+h1{
+  font-size:60px;
+  text-shadow:0 0 25px gold;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px white}
+  to{text-shadow:0 0 45px gold}
+}
+
+#message{
+  width:85%;
+  max-width:700px;
+  margin:auto;
+  font-size:20px;
+  margin-top:30px;
+  min-height:150px;
+  line-height:1.6;
+}
+
+/* Sparkles */
+
+.sparkle{
+  position:absolute;
+  font-size:18px;
+  animation:rise 5s linear infinite;
+}
+
+@keyframes rise{
+  0%{transform:translateY(100vh); opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-10vh); opacity:0}
+}
+
+/* Confetti */
+
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);}
+}
+
+/* Firework */
+
+.firework{
+  position:absolute;
+  font-size:25px;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  from{transform:scale(0)}
+  to{transform:scale(2); opacity:0}
+}
+
+#musicBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  background:gold;
+  color:#6a0572;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <h2>👑 A Royal Islamic Princess Surprise 🌙</h2>
+  <button id="enterBtn" onclick="start()">Tap To Enter ✨</button>
+</div>
+
+<div id="main">
+  <div id="moon">🌙</div>
+  <h1>Happy Birthday Iffat Appi 👑</h1>
+  <div id="message"></div>
+</div>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="bgMusic" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<script>
+
+const text = `Dear Iffat Appi 💖
+
+Aap meri sirf ek dost ya rishta nahi,
+balki meri izzat aur fakhr ho 🌙✨
+
+Allah kare aapki zindagi noor se bhari rahe,
+har dua qubool ho,
+aur har muskurahat sada rahe 👑
+
+Aaj ka din ek Royal Celebration hai,
+meri Princess Appi ke naam 💕
+
+Always proud to call you Appi ❤️`;
+
+let i = 0;
+
+function typeWriter(){
+  if(i < text.length){
+    document.getElementById("message").innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+    i++;
+    setTimeout(typeWriter,30);
+  }
+}
+
+function start(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+  typeWriter();
+  confettiBlast();
+  fireworks();
+  sparkles();
+}
+
+function confettiBlast(){
+  const colors=["gold","pink","white","#ff4e50"];
+  for(let i=0;i<250;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>{c.remove()},6000);
+  }
+}
+
+function fireworks(){
+  for(let i=0;i<10;i++){
+    setTimeout(()=>{
+      let f=document.createElement("div");
+      f.className="firework";
+      f.style.left=Math.random()*100+"vw";
+      f.style.top=Math.random()*60+"vh";
+      f.innerHTML="✨";
+      document.body.appendChild(f);
+      setTimeout(()=>{f.remove()},1000);
+    }, i*300);
+  }
+}
+
+function sparkles(){
+  setInterval(()=>{
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.innerHTML="💖";
+    document.body.appendChild(s);
+    setTimeout(()=>{s.remove()},5000);
+  },400);
+}
+
+function toggleMusic(){
+  const music=document.getElementById("bgMusic");
+  if(music.paused){
+    music.play();
+  }else{
+    music.pause();
+  }
+}
+
+</script>
+
+</body>
+</html>
